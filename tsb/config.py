@@ -36,8 +36,10 @@ def contact_line(brand: dict) -> str:
     parts = []
     if brand.get("phone"):
         parts.append(brand["phone"])
-    if brand.get("whatsapp"):
-        parts.append(f"WhatsApp {brand['whatsapp']}")
+    whatsapp_numbers = [brand.get("whatsapp"), brand.get("whatsapp_secondary")]
+    whatsapp_numbers = list(dict.fromkeys(n.strip() for n in whatsapp_numbers if n and n.strip()))
+    if whatsapp_numbers:
+        parts.append("WhatsApp " + " / ".join(whatsapp_numbers))
     if brand.get("email"):
         parts.append(brand["email"])
     return "   |   ".join(parts)
