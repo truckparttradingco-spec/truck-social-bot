@@ -1,0 +1,74 @@
+name: batch-blockbuster
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day YYYY-MM-DD (empty = today, Tehran)"
+        required: false
+        default: ""
+      days:
+        description: "Number of days to render"
+        required: false
+        default: "1"
+      extra_story:
+        description: "Also render a second story per day (true/false)"
+        required: false
+        default: "true"
+permissions:
+  contents: write
+concurrency:
+  group: batch-blockbuster
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt numpy
+      - name: Render
+        run: |
+          S="${{ github.event.inputs.start }}"
+          if [ -z "$S" ]; then S=$(TZ=Asia/Tehran date +%F); fi
+          N="${{ github.event.inputs.days }}"
+          echo "S=$S" >> $GITHUB_ENV
+          echo "N=$N" >> $GITHUB_ENV
+          for i in $(seq 0 $((N-1))); do
+            D=$(date -d "$S + $i day" +%F)
+            python blockbuster.py --date "$D" --out out --state blockbuster_state.json --save-state blockbuster_state.json
+            if [ "${{ github.event.inputs.extra_story }}" = "true" ]; then
+              python blockbuster.py --date "$D" --out out --state blockbuster_state.json --save-state blockbuster_state.json --only story
+            fi
+          done
+      - name: Put files on the media branch
+        run: |
+          mv out /tmp/out
+          cp blockbuster_state.json /tmp/state.json
+          git config user.name "blockbuster-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
+            git fetch origin media
+            git checkout -f -B media origin/media
+          else
+            git checkout --orphan media
+            git rm -rf . >/dev/null
+          fi
+          mkdir -p media
+          cp -r /tmp/out/* media/
+          find media -name sheet.jpg -delete
+          git add media
+          git commit -m "media $S (+$N days)"
+          git push origin media
+          echo "---- raw links ----"
+          find media -name '*.mp4' | sort | while read f; do echo "https://raw.githubusercontent.com/${{ github.repository }}/media/$f"; done
+      - name: Save state on main (no repeats)
+        run: |
+          git checkout -f ${{ github.ref_name }}
+          cp /tmp/state.json blockbuster_state.json
+          git add blockbuster_state.json
+          git commit -m "blockbuster state $S" || true
+          git push origin HEAD:${{ github.ref_name }}
