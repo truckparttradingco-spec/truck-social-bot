@@ -326,6 +326,26 @@
 "unit": "PCS",
 "vehicles": "BPW DORSE"
 },
+"abs/707211": {
+"brand": "HUMMER",
+"carton_qty": "25",
+"cat": "HUMMER, دورخوان",
+"country": "TURKEY",
+"fitting_position": "Rear Axle",
+"fitting_position_1": "Rear Axle",
+"group": "GROUP 4",
+"height": "8.5 mm",
+"id": "34333",
+"inner_diameter": "125 mm",
+"name_en": "BPW Sensor Ring, ABS",
+"name_fa": "دور خون توپر BPW ترک",
+"oe": "0331009380",
+"outer_diameter": "156 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "BPW DORSE"
+},
 "adj/73004": {
 "bore_diameter": "14 mm",
 "bore_distance": "120 mm",
@@ -334,6 +354,7 @@
 "bore_distance_3": "165 mm",
 "bore_distance_4": "180 mm",
 "bore_distance_5": "250 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 4",
 "id": "34597",
@@ -356,6 +377,7 @@
 "bore_distance": "120 mm",
 "bore_distance_1": "150 mm",
 "bore_distance_2": "180 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "fitting_position": "both sides",
 "fitting_position_1": "both sides",
@@ -380,6 +402,7 @@
 "adj/73006": {
 "bore_diameter": "16 mm",
 "bore_distance": "165 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "for_oe_number": "1865745",
 "group": "GROUP 6",
@@ -401,6 +424,7 @@
 "adj/73007": {
 "bore_diameter": "16.0 mm",
 "bore_distance": "165 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 6",
 "id": "34601",
@@ -419,6 +443,7 @@
 "weight": "2.654 Kg"
 },
 "adj/73008": {
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 6",
 "id": "34605",
@@ -432,6 +457,7 @@
 "vehicles": "FAW"
 },
 "adj/73009": {
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 6",
 "id": "34607",
@@ -451,6 +477,7 @@
 "bore_distance_3": "150 mm",
 "bore_distance_4": "165 mm",
 "bore_distance_5": "180 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 4",
 "id": "34609",
@@ -470,6 +497,7 @@
 "adj/73011": {
 "bore_diameter": "16 mm",
 "bore_distance": "165 mm",
+"brand": "HUMMER",
 "carton_qty": "10",
 "group": "GROUP 6",
 "id": "34611",
@@ -916,6 +944,47 @@
 "unit": "PCS",
 "vehicles": "VOLVO,SCANIA",
 "weight": "1.991 Kg"
+},
+"bearing/218248": {
+"brand": "HUMMER",
+"carton_qty": "9",
+"country": "INDIA",
+"group": "GROUP 3",
+"height": "40 mm",
+"id": "34235",
+"inner_diameter": "89.975 mm",
+"name_en": "Wheel Bearing Kit",
+"name_fa": "بلبرینگ چرخ عقب اسکانیا",
+"oe": "1524625",
+"outer_diameter": "146.975 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "5.543 Kg",
+"supplementary_info": "with gaskets | without ABS sensor ring | without bolts/screws",
+"trade_numbers": "VKHB 2029, VKS 6105, VKS 6111",
+"unit": "PCS",
+"vehicles": "G380,G420,G400",
+"weight": "5.543 Kg"
+},
+"bearing/220149": {
+"brand": "HUMMER",
+"carton_qty": "6",
+"country": "INDIA",
+"group": "GROUP 1",
+"id": "34251",
+"inner_diameter": "100 mm",
+"name_en": "Wheel Bearing",
+"name_fa": "بلبرینگ چرخ عقب ولو واسگازین",
+"oe": "HM220149/HM220110",
+"outer_diameter": "157 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "2.95 Kg",
+"trade_numbers": "BT1B 639417/Q",
+"unit": "PCS",
+"vehicles": "VOLVO",
+"weight": "2.95 Kg",
+"width": "42 mm"
 },
 "bearing/30220": {
 "brand": "HUMMER",
@@ -1386,6 +1455,26 @@
 "unit": "KIT",
 "vehicles": "SAF DORSE",
 "weight": "14.6 Kg"
+},
+"bearing/534565": {
+"brand": "HUMMER",
+"carton_qty": "5",
+"country": "INDIA",
+"group": "GROUP 3",
+"id": "34261",
+"inner_diameter": "70 mm",
+"name_en": "Wheel Bearing",
+"name_fa": "بلبرینگ چرخ جلو مایلر",
+"oe": "36934200010",
+"outer_diameter": "130 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "2.75 Kg",
+"trade_numbers": "332330 B/Q, VKBA 5038",
+"unit": "PCS",
+"vehicles": "DAF,MAN,MB",
+"weight": "2.75 Kg",
+"width": "57 mm"
 },
 "bearing/580572": {
 "brand": "HUMMER",
@@ -5234,7 +5323,7 @@
 "inner_diameter": "31.5 mm",
 "material": "Steel",
 "name_en": "Bush, leaf spring",
-"name_fa": "مهره سرفول SAF 82 راست",
+"name_fa": "بوش شاهنگ SAF",
 "oe": "1011008800",
 "outer_diameter": "155 mm",
 "pack_qty": "1",
@@ -6462,6 +6551,31 @@
 "vehicles": "RENAULT TRUCKS",
 "weight": "24.18 Kg"
 },
+"disc/2244": {
+"bolt_hole_circle": "335 mm",
+"brake_disc_thickness": "45 mm",
+"brake_disc_type": "internally vented",
+"brand": "AFRE",
+"centering_diameter": "262 mm",
+"fitting_position": "Rear Axle",
+"fitting_position_1": "Rear Axle",
+"for_oe_number": "50 10 525 364",
+"group": "GROUP 1",
+"height": "166 mm",
+"id": "34565",
+"minimum_thickness": "38 mm",
+"name_en": "Renault Rear Brake Disc",
+"name_fa": "دیسک چرخ عقب رنو 270",
+"number_of_holes": "10",
+"oe": "5010525364",
+"outer_diameter": "375 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "32.221 Kg",
+"unit": "PCS",
+"vehicles": "RENAULT TRUCKS",
+"weight": "32.221 Kg"
+},
 "disc/2343": {
 "bolt_hole_circle": "335 mm",
 "brake_disc_thickness": "45 mm",
@@ -6483,6 +6597,28 @@
 "unit": "PCS",
 "vehicles": "RENAULT TRUCKS",
 "weight": "51.68 Kg"
+},
+"disc/2387": {
+"brake_disc_thickness": "45 mm",
+"brand": "AFRE",
+"group": "GROUP 3",
+"name_en": "SCHMITZ BRAKE DISC",
+"name_fa": "دیسک چرخ تریلی اشمیتز",
+"oe": "1176816",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS"
+},
+"disc/2487": {
+"brake_disc_thickness": "45 mm",
+"brand": "AFRE",
+"group": "GROUP 3",
+"name_en": "NEOPLAN BRAKE DISC",
+"name_fa": "دیسک چرخ نئوپلن",
+"oe": "80162100",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS"
 },
 "disc/2888": {
 "bolt_hole_circle": "237 mm",
@@ -6531,6 +6667,36 @@
 "unit": "PCS",
 "vehicles": "C&C",
 "weight": "29.68 Kg"
+},
+"disc/8085": {
+"brake_disc_thickness": "45 mm",
+"brand": "AFRE",
+"centering_diameter": "203mm",
+"height": "129mm",
+"minimum_thickness": "45mm",
+"name_en": "DONG FENG KX480 RADIAL",
+"name_fa": "دیسک چرخ جلو KX",
+"number_of_holes": "10",
+"oe": "3501375-XP100",
+"outer_diameter": "430 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS"
+},
+"disc/8086": {
+"brake_disc_thickness": "45 mm",
+"brand": "AFRE",
+"centering_diameter": "207mm",
+"height": "129mm",
+"minimum_thickness": "45mm",
+"name_en": "DONG FENG KX480 REAR",
+"name_fa": "دیسک چرخ عقب KX",
+"number_of_holes": "10",
+"oe": "3502375-T61J0",
+"outer_diameter": "430 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS"
 },
 "disc/8087": {
 "bolt_hole_circle": "240 mm",
@@ -6622,6 +6788,25 @@
 "vehicles": "MERCEDES-BENZ, SETRA",
 "weight": "34.0 Kg"
 },
+"disc/SZ125": {
+"brake_disc_thickness": "45 mm",
+"brake_disc_type": "solid",
+"brand": "SAHAND ZOB",
+"fitting_position": "Front Axle",
+"fitting_position_1": "Front Axle",
+"group": "GROUP 1",
+"minimum_thickness": "41 mm",
+"name_en": "SAHAD ZOB Volvo Solid Brake Disc",
+"name_fa": "دیسک چرخ VOLVO توپر سهند ذوب تبریز",
+"oe": "3092710",
+"outer_diameter": "434 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "35.264 Kg",
+"unit": "PCS",
+"vehicles": "VOLVO",
+"weight": "35.264 Kg"
+},
 "disc/SZ171": {
 "bolt_hole_circle": "335 mm",
 "brake_disc_thickness": "45 mm",
@@ -6642,6 +6827,30 @@
 "unit": "PCS",
 "vehicles": "BPW TSB4309/TSB4312",
 "weight": "34.286 Kg"
+},
+"disc/SZ195": {
+"bolt_hole_circle": "190 mm",
+"bore_diameter": "13.5 mm",
+"brake_disc_thickness": "45 mm",
+"brake_disc_type": "internally vented",
+"brand": "SAHAND ZOB",
+"centering_diameter": "254 mm",
+"fitting_position": "Rear Axle",
+"fitting_position_1": "Rear Axle",
+"group": "GROUP 2",
+"height": "48 mm",
+"minimum_thickness": "39 mm",
+"name_en": "SAHAD ZOB SAF Brake Disc",
+"name_fa": "دیسک چرخ SAF تخت سهند ذوب تبریز",
+"number_of_holes": "10",
+"oe": "4079001300",
+"outer_diameter": "430 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "29.0 Kg",
+"unit": "PCS",
+"vehicles": "SAF DORSE",
+"weight": "29.0 Kg"
 },
 "holland/60118": {
 "brand": "EGD FREN",
@@ -7101,7 +7310,7 @@
 "vehicles": "DORSE"
 },
 "howo/80102": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "سری لوازم تعمیری پوسته کالیپر است",
 "name_fa": "لوازم کشویی HOWO A7",
@@ -7112,7 +7321,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80113": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "وظیفه انتقال ضربه بوستر ترمز به کالیپر را دارد",
 "name_fa": "HOWO A7 کفگیری",
@@ -7123,7 +7332,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80134": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "قطعه کامل کالیپر است و صفر تا صد ترمزگیری را انجام می دهد",
 "name_fa": "پک کامل لبه پهن HOWO A7",
@@ -7134,7 +7343,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80135": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "قطعه کامل کالیپر است و صفر تا صد ترمزگیری را انجام می دهد",
 "name_fa": "پک کامل لبه باریک HOWO A7",
@@ -7145,7 +7354,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80142": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "جهت ثابت کردن پیچ های قارچی و مکانیزم کالیپر استفاده می شود",
 "name_fa": "قاب آلومینیومی لبه پهن HOWO A7",
@@ -7156,7 +7365,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80143": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "وظیفه چفت کردن لنت ترمز را دارد",
 "name_fa": "نگهدارنده لنت KX-FOTON",
@@ -7167,7 +7376,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80144": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "جهت ثابت کردن پیچ های قارچی و مکانیزم کالیپر استفاده می شود",
 "name_fa": "قاب آلومینیومی لبه نازک HOWO A7",
@@ -7178,7 +7387,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80145": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "این قطعه عامل باز شدن کالیپر و متعاقباً لنت ترمز است",
 "name_fa": "دنده قارچی HOWO A7",
@@ -7189,7 +7398,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80146": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "این قطعه رگلاژ کننده اصلی و عامل اصلی باز شدن پیچ رگلاژ است",
 "name_fa": "مکانیزم HOWO A7",
@@ -7200,7 +7409,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80149": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "عامل رگلاژ و جمع کردن رو به عقب لنت ترمز است",
 "name_fa": "میل هالتری HOWO A7",
@@ -7211,7 +7420,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80229": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "وظیفه خاک گیری کالیپر را دارد",
 "name_fa": "گردگیر قرمز بزرگ HOWO A7",
@@ -7222,7 +7431,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80261": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "وظیفه مستحکم کردن ثبات پیچ قارچی را دارد",
 "name_fa": "آهنی ثابت HOWO A7",
@@ -7233,7 +7442,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80275": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "جهت آبندی پوسته کالیپر استفاده می شود",
 "name_fa": "واشر درب HOWO A7",
@@ -7244,7 +7453,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80296": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "جهت تثبیت مکانیزم بر روی قاب آلومینیومی استفاده می شود",
 "name_fa": "بوش نمدی سفید مکانیزم HOWO A7",
@@ -7255,7 +7464,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/80912": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "function": "وظیفه خاک گیری کالیپر را دارد",
 "name_fa": "گردگیر قرمز کشوییی HOWO A7",
@@ -7266,6 +7475,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/B88": {
+"brand": "EGD FREN",
 "function": "وظیفه جلوگیری از سایش پین های کالیپر را دارد",
 "name_fa": "بوش کالیپر هوو",
 "pack_qty": "1",
@@ -7275,7 +7485,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/C81": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "name_fa": "پیچ آلنی HOWO A7",
 "pack_qty": "1",
@@ -7284,7 +7494,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/S81": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "name_fa": "درپوش فلزی بزرگ HOWO A7",
 "pack_qty": "1",
@@ -7293,7 +7503,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/S82": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "name_fa": "درپوش فلزی کوتاه HOWO A7",
 "pack_qty": "1",
@@ -7302,7 +7512,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/S83": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "name_fa": "کاسه نمد درب آلومینیومی HOWO A7",
 "pack_qty": "1",
@@ -7311,7 +7521,7 @@
 "vehicles": "CHINESE TRUCK"
 },
 "howo/T85": {
-"brand": "ORGINAL",
+"brand": "EGD FREN",
 "country": "CHINA",
 "name_fa": "پین HOWO A7",
 "pack_qty": "1",
@@ -7942,6 +8152,16 @@
 "models": "AXOR,ACTROS,ATEGO,XF، CF, LF,R420,R440,R460,G400",
 "name_en": "New Generation Complete Caliper Adjuster Mechanism Gear",
 "name_fa": "دنده مکانیزم کامل کالیپر نسل جدید",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "MB,DAF,SCANIA"
+},
+"kaan/35910": {
+"brand": "EGD FREN",
+"cat": "EGD FREN, KNORR-BREMSE, لوازم کالیپر",
+"name_fa": "قاب زنجیر خالی طرح فابریک کنور",
+"oe": "CKSK.16.1.R",
 "pack_qty": "1",
 "qty": "1 PCS",
 "unit": "PCS",
@@ -10557,6 +10777,25 @@
 "unit": "عددی (PCS)",
 "vehicles": "SAF AXLE,HALDEX AXLE"
 },
+"seal/70222": {
+"brand": "AFRE",
+"carton_qty": "88",
+"country": "IRAN",
+"fitting_position": "Rear Axle",
+"fitting_position_1": "Rear Axle",
+"group": "GROUP 4",
+"height": "17.8 mm",
+"inner_diameter": "117.5 mm",
+"name_en": "BPW Gasket Set",
+"name_fa": "کاسه نمد چرخ BPW برند AFRE",
+"oe": "256647400",
+"outer_diameter": "158 mm",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "BPW DORSE",
+"weight": "0.46 Kg"
+},
 "seal/70477": {
 "brand": "AFRE",
 "country": "IRAN",
@@ -10938,6 +11177,20 @@
 "vehicles": "VOLVO,SCANIA",
 "weight": "0.227 Kg"
 },
+"sensor/90520": {
+"brand": "KAAN",
+"country": "CHINA",
+"length": "2670 mm",
+"name_en": "Sensor, wheel speed scania",
+"name_fa": "سنسوراسکانیا اتوبوس سرراست",
+"oe": "1530694",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "0.359 Kg",
+"unit": "PCS",
+"vehicles": "SCANIA",
+"weight": "0.359 kg"
+},
 "sensor/90521": {
 "brand": "KAAN",
 "country": "CHINA",
@@ -10951,6 +11204,20 @@
 "unit": "PCS",
 "vehicles": "SCANIA",
 "weight": "0.153 Kg"
+},
+"sensor/90522": {
+"brand": "KAAN",
+"country": "CHINA",
+"length": "2680 mm",
+"name_en": "Sensor, wheel speed Scania 90 Degree",
+"name_fa": "سنسوراسکانیا اتوبوس سرکج",
+"oe": "1892028",
+"pack_qty": "1",
+"qty": "1 PCS",
+"shipping_weight": "0.225 kg",
+"unit": "PCS",
+"vehicles": "SCANIA",
+"weight": "0.225 kg"
 },
 "shock/110500": {
 "bore_diameter": "50 mm",
@@ -11707,6 +11974,7 @@
 },
 "suspension/116050B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34507",
@@ -11735,6 +12003,7 @@
 },
 "suspension/116050C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34505",
@@ -11763,6 +12032,7 @@
 },
 "suspension/116051B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34453",
@@ -11790,6 +12060,7 @@
 },
 "suspension/116051C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34501",
@@ -11817,6 +12088,7 @@
 },
 "suspension/120666B": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34457",
@@ -11844,6 +12116,7 @@
 },
 "suspension/120666C": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34455",
@@ -11870,6 +12143,7 @@
 "weight": "3.100 kg"
 },
 "suspension/123256B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34441",
@@ -11886,8 +12160,26 @@
 "vehicles": "VOLVO",
 "weight": "0.900 kg"
 },
+"suspension/123256C": {
+"brand": "WEGA",
+"carton_qty": "6",
+"group": "GROUP 1",
+"name_en": "Bellow, driver cab suspension",
+"name_fa": "کابین جلو کامل ولوو FH12",
+"oe": "CB0055",
+"pack_qty": "1",
+"packaging_height": "12.2 cm",
+"packaging_length": "49.7 cm",
+"packaging_width": "12 cm",
+"qty": "1 PCS",
+"spring_design": "Air Spring",
+"unit": "PCS",
+"vehicles": "VOLVO",
+"weight": "0.900 kg"
+},
 "suspension/126855B": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34443",
@@ -11915,6 +12207,7 @@
 },
 "suspension/126855C": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34439",
@@ -11942,6 +12235,7 @@
 },
 "suspension/131746C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34433",
@@ -11968,6 +12262,7 @@
 "weight": "1.400 kg"
 },
 "suspension/131919B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "for_oe_number": "1476415",
 "group": "GROUP 3",
@@ -11986,6 +12281,7 @@
 "weight": "1.000 kg"
 },
 "suspension/134016B": {
+"brand": "WEGA",
 "carton_qty": "8",
 "group": "GROUP 3",
 "id": "34429",
@@ -12004,6 +12300,7 @@
 },
 "suspension/134227C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34431",
@@ -12030,6 +12327,7 @@
 "weight": "1.400 kg"
 },
 "suspension/137273B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34451",
@@ -12047,6 +12345,7 @@
 "weight": "1.000 kg"
 },
 "suspension/137301B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34437",
@@ -12064,6 +12363,7 @@
 },
 "suspension/137301C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "for_oe_number": "2453685",
 "group": "GROUP 3",
@@ -12091,6 +12391,7 @@
 },
 "suspension/138098B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "length_1": "280 mm",
@@ -12117,6 +12418,7 @@
 },
 "suspension/138098C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34467",
@@ -12143,6 +12445,7 @@
 "weight": "1.000 kg"
 },
 "suspension/138118B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34483",
@@ -12161,6 +12464,7 @@
 },
 "suspension/138118C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34481",
@@ -12188,6 +12492,7 @@
 },
 "suspension/141977B": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34461",
@@ -12213,6 +12518,7 @@
 },
 "suspension/141977C": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34459",
@@ -12238,6 +12544,7 @@
 },
 "suspension/145879B": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34425",
@@ -12265,6 +12572,7 @@
 },
 "suspension/145879BIR": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "length_1": "280 mm",
@@ -12291,6 +12599,7 @@
 },
 "suspension/145879C": {
 "bore_diameter": "30 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "length_1": "298 mm",
@@ -12317,6 +12626,7 @@
 },
 "suspension/147668B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34493",
@@ -12344,6 +12654,7 @@
 },
 "suspension/147668C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 1",
 "id": "34495",
@@ -12370,6 +12681,7 @@
 "weight": "2.000 kg"
 },
 "suspension/149414C": {
+"brand": "WEGA",
 "carton_qty": "12",
 "group": "GROUP 1",
 "id": "34427",
@@ -12388,6 +12700,7 @@
 },
 "suspension/151024B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34475",
@@ -12415,6 +12728,7 @@
 },
 "suspension/151024C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34473",
@@ -12442,6 +12756,7 @@
 },
 "suspension/151025B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34479",
@@ -12469,6 +12784,7 @@
 },
 "suspension/151025C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34477",
@@ -12496,6 +12812,7 @@
 },
 "suspension/155281C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34465",
@@ -12523,6 +12840,7 @@
 },
 "suspension/155282C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "id": "34463",
@@ -12550,6 +12868,7 @@
 },
 "suspension/156404C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "length_1": "309 mm",
@@ -12576,6 +12895,7 @@
 },
 "suspension/156405C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 3",
 "length_1": "284 mm",
@@ -12600,7 +12920,25 @@
 "vehicles": "DAF",
 "weight": "3.540 kg"
 },
+"suspension/160221": {
+"brand": "WEGA",
+"carton_qty": "6",
+"group": "GROUP 2",
+"id": "34511",
+"name_en": "CONTITECH AIR SPRING FD 200-22 1/4 M10 Pneumatic suspension bellows",
+"name_fa": "کیسه باد دوقلو غیر موازی",
+"oe": "4 229 1004 00",
+"pack_qty": "1",
+"packaging_height": "24 cm",
+"packaging_length": "26 cm",
+"packaging_width": "26 cm",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "DORSE",
+"weight": "2.9 kg"
+},
 "suspension/170220": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 4",
 "id": "34509",
@@ -12617,6 +12955,7 @@
 "weight": "2.9 kg"
 },
 "suspension/180010C": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "name_en": "Chinese Truck driver cab suspension",
@@ -12628,6 +12967,7 @@
 "vehicles": "DONGFENG"
 },
 "suspension/181015C": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "name_en": "Chinese Truck driver cab suspension",
@@ -12639,6 +12979,7 @@
 "vehicles": "FOTON"
 },
 "suspension/181025C": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34485",
@@ -12650,7 +12991,20 @@
 "unit": "PCS",
 "vehicles": "DIMA,DAFRAN"
 },
+"suspension/181030B": {
+"brand": "WEGA",
+"carton_qty": "6",
+"group": "GROUP 6",
+"name_en": "Chinese Truck driver cab suspension",
+"name_fa": "کیسه کابین خالی دیما حلقه 20mm",
+"oe": "5001315B91W-C00-B",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "DIMA,DAFRAN"
+},
 "suspension/181030C": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34497",
@@ -12663,6 +13017,7 @@
 "vehicles": "EMPOWER"
 },
 "suspension/181315B": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34491",
@@ -12674,7 +13029,20 @@
 "unit": "PCS",
 "vehicles": "DIMA,DAFRAN"
 },
+"suspension/181315B1": {
+"brand": "WEGA",
+"carton_qty": "6",
+"group": "GROUP 6",
+"name_en": "Chinese Truck driver cab suspension",
+"name_fa": "کیسه کابین خالی فوتون حلقه 20mm",
+"oe": "5001315B91W-C00-B",
+"pack_qty": "1",
+"qty": "1 PCS",
+"unit": "PCS",
+"vehicles": "EMPOWER,FOTON"
+},
 "suspension/181315BIR": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34487",
@@ -12687,6 +13055,7 @@
 "vehicles": "DIMA,DAFRAN"
 },
 "suspension/181315C": {
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34489",
@@ -12700,6 +13069,7 @@
 },
 "suspension/186049B": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34447",
@@ -12727,6 +13097,7 @@
 },
 "suspension/186049BIR": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34471",
@@ -12754,6 +13125,7 @@
 },
 "suspension/186049C": {
 "bore_diameter": "25.4 mm",
+"brand": "WEGA",
 "carton_qty": "6",
 "group": "GROUP 6",
 "id": "34445",
