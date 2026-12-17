@@ -1,0 +1,23 @@
+{
+ "used": [
+  "yalda|0|mechanic|3",
+  "highway|2|gear|6"
+ ],
+ "tags": [
+  "8-9-5",
+  "0-6-2"
+ ],
+ "audio": [
+  "DfuFeC1ONBZ.mp3",
+  "DgL9ohMytN0.mp3",
+  "Dcghmd1q0mG.mp3",
+  "DfvMl0Ji-6z.mp3"
+ ],
+ "day": 2,
+ "ptr": {
+  "seal": 1,
+  "bearing": 1
+ },
+ "last_loc": "highway",
+ "log": []
+}
