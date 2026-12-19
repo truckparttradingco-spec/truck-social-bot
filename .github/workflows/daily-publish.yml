@@ -1,0 +1,93 @@
+name: daily-publish
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "YYYY-MM-DD (empty = today, Tehran)"
+        required: false
+        default: ""
+      story:
+        description: "story today? auto (every other day) / yes / no"
+        required: false
+        default: "auto"
+      dry_run:
+        description: "true = render only, do not post"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+concurrency:
+  group: batch-blockbuster
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt numpy
+      - name: Render
+        run: |
+          D="${{ github.event.inputs.date }}"
+          if [ -z "$D" ]; then D=$(TZ=Asia/Tehran date +%F); fi
+          echo "DAY=$D" >> $GITHUB_ENV
+          MODE="${{ github.event.inputs.story }}"
+          if [ -z "$MODE" ]; then MODE=auto; fi
+          DOY=$((10#$(date -d "$D" +%j)))
+          if [ "$MODE" = "yes" ] || { [ "$MODE" = "auto" ] && [ $((DOY % 2)) -eq 0 ]; }; then ONLY=""; else ONLY="--only reel"; fi
+          python blockbuster.py --date "$D" --out out --state blockbuster_state.json --save-state blockbuster_state.json $ONLY
+      - name: Put files on the media branch
+        run: |
+          cp publish_composio.py /tmp/publish_composio.py
+          cp blockbuster_state.json /tmp/state.json
+          mv out /tmp/out
+          git config user.name "blockbuster-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
+            git fetch origin media
+            git checkout -f -B media origin/media
+          else
+            git checkout --orphan media
+            git rm -rf . >/dev/null
+          fi
+          mkdir -p media
+          cp -r /tmp/out/* media/
+          find media -name sheet.jpg -delete
+          CUT=$(date -d "14 days ago" +%F)
+          for d in media/*/; do n=$(basename "$d"); if [[ "$n" < "$CUT" ]]; then git rm -rq "$d" || true; fi; done
+          git add -A media
+          git commit -m "media $DAY" || true
+          git push origin media
+      - name: Wait until the files are public
+        run: |
+          B="https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY"
+          for f in $(cd /tmp/out/$DAY && ls *.mp4); do
+            for i in $(seq 1 30); do
+              if curl -sfI "$B/$f" >/dev/null; then echo "live: $f"; break; fi
+              sleep 5
+            done
+          done
+      - name: Publish to Instagram (via Composio)
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_CONNECTED_ACCOUNT_ID: ${{ secrets.COMPOSIO_CONNECTED_ACCOUNT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
+          python /tmp/publish_composio.py --folder /tmp/out/$DAY --base-url "https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY/" $F
+      - name: Remember what was used (no repeats)
+        run: |
+          if [ -f "/tmp/out/$DAY/published.flag" ]; then
+            git checkout -f ${{ github.ref_name }}
+            cp /tmp/state.json blockbuster_state.json
+            git add blockbuster_state.json
+            git commit -m "blockbuster state $DAY" || true
+            git push origin HEAD:${{ github.ref_name }}
+          else
+            echo "nothing published -> state not advanced"
+          fi
