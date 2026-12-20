@@ -1,0 +1,103 @@
+name: metricool-queue
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      days_ahead:
+        description: "How many days ahead to keep queued (empty = from schedule.json)"
+        required: false
+        default: ""
+      dry_run:
+        description: "true = render and show what would be scheduled, do not schedule"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+concurrency:
+  group: batch-blockbuster
+  cancel-in-progress: false
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is missing from the queue?
+        run: |
+          if [ -n "${{ github.event.inputs.days_ahead }}" ]; then export DAYS_AHEAD="${{ github.event.inputs.days_ahead }}"; fi
+          python3 -m pip install -q requests
+          python3 metricool_queue.py plan > /tmp/plan.txt
+          echo "---- to render ----"; cat /tmp/plan.txt
+          if [ ! -s /tmp/plan.txt ]; then echo "EMPTY=true" >> $GITHUB_ENV; echo "queue is full or paused"; fi
+      - uses: actions/setup-python@v5
+        if: env.EMPTY != 'true'
+        with:
+          python-version: "3.12"
+      - if: env.EMPTY != 'true'
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - if: env.EMPTY != 'true'
+        run: pip install -r requirements.txt numpy
+      - name: Render the missing days
+        if: env.EMPTY != 'true'
+        run: |
+          while read D R S; do
+            if [ "$R" = "reel" ] && [ "$S" = "story" ]; then ONLY=""; elif [ "$R" = "reel" ]; then ONLY="--only reel"; else ONLY="--only story"; fi
+            python blockbuster.py --date "$D" --out out --state blockbuster_state.json --save-state blockbuster_state.json $ONLY
+          done < /tmp/plan.txt
+      - name: Put files on the media branch
+        if: env.EMPTY != 'true'
+        run: |
+          cp metricool_queue.py schedule.json /tmp/
+          cp -f queue.json /tmp/queue.json 2>/dev/null || true
+          cp blockbuster_state.json /tmp/state.json
+          mv out /tmp/out
+          git config user.name "blockbuster-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
+            git fetch origin media
+            git checkout -f -B media origin/media
+          else
+            git checkout --orphan media
+            git rm -rf . >/dev/null
+          fi
+          mkdir -p media
+          cp -r /tmp/out/* media/
+          find media -name sheet.jpg -delete
+          CUT=$(date -d "60 days ago" +%F)
+          for d in media/*/; do n=$(basename "$d"); if [[ "$n" < "$CUT" ]]; then git rm -rq "$d" || true; fi; done
+          git add -A media
+          git commit -m "media queue" || true
+          git push origin media
+      - name: Wait until the files are public
+        if: env.EMPTY != 'true'
+        run: |
+          B="https://raw.githubusercontent.com/${{ github.repository }}/media/media"
+          for dd in /tmp/out/*/; do
+            n=$(basename "$dd")
+            for f in $(cd "$dd" && ls *.mp4); do
+              for i in $(seq 1 30); do
+                if curl -sfI "$B/$n/$f" >/dev/null; then break; fi
+                sleep 5
+              done
+            done
+          done
+      - name: Schedule in Metricool
+        if: env.EMPTY != 'true'
+        env:
+          METRICOOL_USER_TOKEN: ${{ secrets.METRICOOL_USER_TOKEN }}
+          METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
+        run: |
+          cd /tmp
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
+          python3 -m pip install -q requests
+          python3 /tmp/metricool_queue.py schedule "https://raw.githubusercontent.com/${{ github.repository }}/media/media/" $F && echo "SCHEDULED=true" >> $GITHUB_ENV || echo "nothing scheduled"
+      - name: Save queue and no-repeat state on main
+        if: env.EMPTY != 'true' && env.SCHEDULED == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git checkout -f ${{ github.ref_name }}
+          cp /tmp/queue.json queue.json
+          cp /tmp/state.json blockbuster_state.json
+          git add queue.json blockbuster_state.json
+          git commit -m "queue update" || true
+          git push origin HEAD:${{ github.ref_name }}

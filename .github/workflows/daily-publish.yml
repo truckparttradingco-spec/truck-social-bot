@@ -1,7 +1,5 @@
 name: daily-publish
 on:
-  schedule:
-    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -64,21 +62,9 @@ jobs:
           mkdir -p media
           cp -r /tmp/out/* media/
           find media -name sheet.jpg -delete
-          CUT=$(date -d "14 days ago" +%F)
-          for d in media/*/; do n=$(basename "$d"); if [[ "$n" < "$CUT" ]]; then git rm -rq "$d" || true; fi; done
           git add -A media
           git commit -m "media $DAY" || true
           git push origin media
-      - name: Wait until the files are public
-        if: env.SKIP != 'true'
-        run: |
-          B="https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY"
-          for f in $(cd /tmp/out/$DAY && ls *.mp4); do
-            for i in $(seq 1 30); do
-              if curl -sfI "$B/$f" >/dev/null; then echo "live: $f"; break; fi
-              sleep 5
-            done
-          done
       - name: Publish to Instagram (via Composio)
         if: env.SKIP != 'true'
         env:
@@ -88,15 +74,3 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
           python3 -m pip install -q requests
           python3 /tmp/publish_composio.py --folder /tmp/out/$DAY --base-url "https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY/" $F
-      - name: Remember what was used (no repeats)
-        if: env.SKIP != 'true'
-        run: |
-          if [ -f "/tmp/out/$DAY/published.flag" ]; then
-            git checkout -f ${{ github.ref_name }}
-            cp /tmp/state.json blockbuster_state.json
-            git add blockbuster_state.json
-            git commit -m "blockbuster state $DAY" || true
-            git push origin HEAD:${{ github.ref_name }}
-          else
-            echo "nothing published -> state not advanced"
-          fi

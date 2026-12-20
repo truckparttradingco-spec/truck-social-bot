@@ -1,13 +1,18 @@
 {
-  "_help": "فایل کنترل انتشار. هر تغییری که اینجا بدهید روز بعد اعمال می‌شود. paused=true یعنی هیچ پستی ساخته یا منتشر نشود.",
+  "_help": "فایل کنترل انتشار. هر تغییر از اجرای بعدی اعمال می‌شود. paused=true یعنی هیچ پستی ساخته یا زمان‌بندی نشود.",
   "paused": false,
-  "timezone": "Asia/Tehran",
-  "publish_time_local": "09:30",
+  "metricool": {
+    "enabled": true,
+    "blog_id": 7868330,
+    "timezone": "Asia/Tehran",
+    "days_ahead": 14,
+    "reel_time": "10:30",
+    "story_time": "18:30"
+  },
   "accounts": [
     {
       "name": "ahad.ronaghi",
       "enabled": true,
-      "composio_alias": "ahad.ronaghi",
       "products": "all",
       "reel_every_n_days": 1,
       "story_every_n_days": 2
@@ -15,34 +20,30 @@
     {
       "name": "export.truckpart",
       "enabled": false,
-      "composio_alias": "export.truckpart",
       "products": "all",
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
-      "note": "غیرفعال: اتصال فعلی به حساب ahad.ronaghi می‌خورد. بعد از اتصال درست enabled را true کنید."
+      "note": "غیرفعال تا اتصال این حساب در Metricool/Composio درست شود."
     },
     {
       "name": "soufian_trailer",
       "enabled": false,
-      "composio_alias": "soufian_trailer",
       "products": "all",
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
-      "note": "غیرفعال: اتصال فعلی به حساب ahad.ronaghi می‌خورد."
+      "note": "غیرفعال تا اتصال درست شود."
     },
     {
       "name": "wega.bolt",
       "enabled": false,
-      "composio_alias": "wega.bolt",
       "products": {"slugs": ["wega", "wega_bolt"]},
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
-      "note": "فقط محصولات WEGA. غیرفعال تا اتصال درست شود."
+      "note": "فقط محصولات WEGA."
     },
     {
       "name": "nok_seals_taiwan",
       "enabled": false,
-      "composio_alias": "nok_seals_taiwan",
       "products": {"slugs": ["nok"]},
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
@@ -51,7 +52,6 @@
     {
       "name": "egd.fren",
       "enabled": false,
-      "composio_alias": "egd.fren",
       "products": {"slugs": ["egd"]},
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
@@ -60,7 +60,6 @@
     {
       "name": "hummer.land",
       "enabled": false,
-      "composio_alias": "hummer.land",
       "products": {"slugs": ["bearing", "shock", "abs", "adj"]},
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
