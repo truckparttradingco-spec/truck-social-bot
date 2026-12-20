@@ -13,7 +13,10 @@ TZ = MC.get("timezone", "Asia/Tehran")
 
 def load_queue():
     p = Path("queue.json")
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"scheduled": {}}
+    q = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    q.setdefault("scheduled", {})
+    q.setdefault("rendered", {})
+    return q
 
 
 def flags_for(d, a):
@@ -35,11 +38,25 @@ def cmd_plan():
         d = start + datetime.timedelta(days=i)
         iso = d.isoformat()
         reel, story = flags_for(d, a)
-        done = q["scheduled"].get(iso, {})
-        need_reel = reel and "reel" not in done
-        need_story = story and "story" not in done
+        have = set(q["scheduled"].get(iso, {}).keys()) | set(q["rendered"].get(iso, []))
+        need_reel = reel and "reel" not in have
+        need_story = story and "story" not in have
         if need_reel or need_story:
             print(iso, "reel" if need_reel else "-", "story" if need_story else "-")
+
+
+def cmd_mark():
+    q = load_queue()
+    for folder in sorted(Path("/tmp/out").iterdir()):
+        info = json.loads((folder / "info.json").read_text(encoding="utf-8"))
+        kinds = set(q["rendered"].get(folder.name, []))
+        if (folder / info["reel_file"]).exists():
+            kinds.add("reel")
+        if (folder / info["story_file"]).exists():
+            kinds.add("story")
+        q["rendered"][folder.name] = sorted(kinds)
+    Path("queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("marked", len(q["rendered"]), "days as rendered")
 
 
 def find_id(o):
@@ -57,8 +74,8 @@ def cmd_schedule(base, dry):
     token = os.environ.get("METRICOOL_USER_TOKEN", "")
     uid = os.environ.get("METRICOOL_USER_ID", "")
     if not dry and not (token and uid):
-        print("::warning::METRICOOL_USER_TOKEN / METRICOOL_USER_ID secrets missing - nothing scheduled")
-        return 2
+        print("::warning::METRICOOL_USER_TOKEN / METRICOOL_USER_ID secrets missing - files are rendered and waiting; schedule them from chat")
+        return 0
     q = load_queue()
     ok = 0
     for folder in sorted(Path("/tmp/out").iterdir()):
@@ -94,11 +111,14 @@ def cmd_schedule(base, dry):
             ok += 1
             print("scheduled", day, kind, q["scheduled"][day][kind])
     Path("queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
-    return 0 if ok or dry else 1
+    return 0
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "plan":
+    c = sys.argv[1]
+    if c == "plan":
         cmd_plan()
+    elif c == "mark":
+        cmd_mark()
     else:
         sys.exit(cmd_schedule(sys.argv[2], "--dry-run" in sys.argv))

@@ -5,11 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       days_ahead:
-        description: "How many days ahead to keep queued (empty = from schedule.json)"
+        description: "How many days ahead to keep ready (empty = from schedule.json)"
         required: false
         default: ""
       dry_run:
-        description: "true = render and show what would be scheduled, do not schedule"
+        description: "true = render and show what would be scheduled, change nothing"
         required: false
         default: "false"
 permissions:
@@ -23,13 +23,13 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: What is missing from the queue?
+      - name: What is missing?
         run: |
           if [ -n "${{ github.event.inputs.days_ahead }}" ]; then export DAYS_AHEAD="${{ github.event.inputs.days_ahead }}"; fi
           python3 -m pip install -q requests
           python3 metricool_queue.py plan > /tmp/plan.txt
           echo "---- to render ----"; cat /tmp/plan.txt
-          if [ ! -s /tmp/plan.txt ]; then echo "EMPTY=true" >> $GITHUB_ENV; echo "queue is full or paused"; fi
+          if [ ! -s /tmp/plan.txt ]; then echo "EMPTY=true" >> $GITHUB_ENV; echo "everything within the horizon is already prepared or paused"; fi
       - uses: actions/setup-python@v5
         if: env.EMPTY != 'true'
         with:
@@ -82,18 +82,19 @@ jobs:
               done
             done
           done
-      - name: Schedule in Metricool
+      - name: Mark rendered and schedule in Metricool (if API secrets exist)
         if: env.EMPTY != 'true'
         env:
           METRICOOL_USER_TOKEN: ${{ secrets.METRICOOL_USER_TOKEN }}
           METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
         run: |
           cd /tmp
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
           python3 -m pip install -q requests
-          python3 /tmp/metricool_queue.py schedule "https://raw.githubusercontent.com/${{ github.repository }}/media/media/" $F && echo "SCHEDULED=true" >> $GITHUB_ENV || echo "nothing scheduled"
+          python3 metricool_queue.py mark
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
+          python3 metricool_queue.py schedule "https://raw.githubusercontent.com/${{ github.repository }}/media/media/" $F
       - name: Save queue and no-repeat state on main
-        if: env.EMPTY != 'true' && env.SCHEDULED == 'true' && github.event.inputs.dry_run != 'true'
+        if: env.EMPTY != 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git checkout -f ${{ github.ref_name }}
           cp /tmp/queue.json queue.json
