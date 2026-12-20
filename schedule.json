@@ -1,0 +1,70 @@
+{
+  "_help": "فایل کنترل انتشار. هر تغییری که اینجا بدهید روز بعد اعمال می‌شود. paused=true یعنی هیچ پستی ساخته یا منتشر نشود.",
+  "paused": false,
+  "timezone": "Asia/Tehran",
+  "publish_time_local": "09:30",
+  "accounts": [
+    {
+      "name": "ahad.ronaghi",
+      "enabled": true,
+      "composio_alias": "ahad.ronaghi",
+      "products": "all",
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2
+    },
+    {
+      "name": "export.truckpart",
+      "enabled": false,
+      "composio_alias": "export.truckpart",
+      "products": "all",
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "غیرفعال: اتصال فعلی به حساب ahad.ronaghi می‌خورد. بعد از اتصال درست enabled را true کنید."
+    },
+    {
+      "name": "soufian_trailer",
+      "enabled": false,
+      "composio_alias": "soufian_trailer",
+      "products": "all",
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "غیرفعال: اتصال فعلی به حساب ahad.ronaghi می‌خورد."
+    },
+    {
+      "name": "wega.bolt",
+      "enabled": false,
+      "composio_alias": "wega.bolt",
+      "products": {"slugs": ["wega", "wega_bolt"]},
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "فقط محصولات WEGA. غیرفعال تا اتصال درست شود."
+    },
+    {
+      "name": "nok_seals_taiwan",
+      "enabled": false,
+      "composio_alias": "nok_seals_taiwan",
+      "products": {"slugs": ["nok"]},
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "فقط کاسه‌نمد NOK."
+    },
+    {
+      "name": "egd.fren",
+      "enabled": false,
+      "composio_alias": "egd.fren",
+      "products": {"slugs": ["egd"]},
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "فقط محصولات EGD."
+    },
+    {
+      "name": "hummer.land",
+      "enabled": false,
+      "composio_alias": "hummer.land",
+      "products": {"slugs": ["bearing", "shock", "abs", "adj"]},
+      "reel_every_n_days": 1,
+      "story_every_n_days": 2,
+      "note": "فقط محصولات HUMMER."
+    }
+  ]
+}

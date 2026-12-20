@@ -8,10 +8,6 @@ on:
         description: "YYYY-MM-DD (empty = today, Tehran)"
         required: false
         default: ""
-      story:
-        description: "story today? auto (every other day) / yes / no"
-        required: false
-        default: "auto"
       dry_run:
         description: "true = render only, do not post"
         required: false
@@ -27,22 +23,31 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt numpy
-      - name: Render
+      - name: Read schedule.json
         run: |
           D="${{ github.event.inputs.date }}"
           if [ -z "$D" ]; then D=$(TZ=Asia/Tehran date +%F); fi
           echo "DAY=$D" >> $GITHUB_ENV
-          MODE="${{ github.event.inputs.story }}"
-          if [ -z "$MODE" ]; then MODE=auto; fi
-          DOY=$((10#$(date -d "$D" +%j)))
-          if [ "$MODE" = "yes" ] || { [ "$MODE" = "auto" ] && [ $((DOY % 2)) -eq 0 ]; }; then ONLY=""; else ONLY="--only reel"; fi
-          python blockbuster.py --date "$D" --out out --state blockbuster_state.json --save-state blockbuster_state.json $ONLY
+          python3 plan_today.py "$D" >> $GITHUB_ENV
+          cat $GITHUB_ENV | grep -E "^(DAY|SKIP|DO_REEL|DO_STORY|ACCOUNT)="
+      - name: Paused or nothing to do
+        if: env.SKIP == 'true'
+        run: echo "schedule.json says paused / nothing to post today"
+      - uses: actions/setup-python@v5
+        if: env.SKIP != 'true'
+        with:
+          python-version: "3.12"
+      - if: env.SKIP != 'true'
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - if: env.SKIP != 'true'
+        run: pip install -r requirements.txt numpy
+      - name: Render
+        if: env.SKIP != 'true'
+        run: |
+          if [ "$DO_REEL" = "true" ] && [ "$DO_STORY" = "true" ]; then ONLY=""; elif [ "$DO_REEL" = "true" ]; then ONLY="--only reel"; else ONLY="--only story"; fi
+          python blockbuster.py --date "$DAY" --out out --state blockbuster_state.json --save-state blockbuster_state.json $ONLY
       - name: Put files on the media branch
+        if: env.SKIP != 'true'
         run: |
           cp publish_composio.py /tmp/publish_composio.py
           cp blockbuster_state.json /tmp/state.json
@@ -65,6 +70,7 @@ jobs:
           git commit -m "media $DAY" || true
           git push origin media
       - name: Wait until the files are public
+        if: env.SKIP != 'true'
         run: |
           B="https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY"
           for f in $(cd /tmp/out/$DAY && ls *.mp4); do
@@ -74,13 +80,16 @@ jobs:
             done
           done
       - name: Publish to Instagram (via Composio)
+        if: env.SKIP != 'true'
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_CONNECTED_ACCOUNT_ID: ${{ secrets.COMPOSIO_CONNECTED_ACCOUNT_ID }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then F="--dry-run"; else F=""; fi
-          python /tmp/publish_composio.py --folder /tmp/out/$DAY --base-url "https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY/" $F
+          python3 -m pip install -q requests
+          python3 /tmp/publish_composio.py --folder /tmp/out/$DAY --base-url "https://raw.githubusercontent.com/${{ github.repository }}/media/media/$DAY/" $F
       - name: Remember what was used (no repeats)
+        if: env.SKIP != 'true'
         run: |
           if [ -f "/tmp/out/$DAY/published.flag" ]; then
             git checkout -f ${{ github.ref_name }}
