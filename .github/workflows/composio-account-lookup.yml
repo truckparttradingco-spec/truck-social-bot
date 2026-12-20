@@ -1,4 +1,5 @@
 name: temporary-composio-account-lookup
+run-name: lookup-composio-instagram-id
 on:
   push:
     branches: [main]
