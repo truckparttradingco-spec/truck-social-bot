@@ -1,23 +1,28 @@
 {
  "used": [
   "yalda|0|mechanic|3",
-  "highway|2|gear|6"
+  "highway|2|gear|6",
+  "disco|0|robot|7"
  ],
  "tags": [
   "8-9-5",
-  "0-6-2"
+  "0-6-2",
+  "0-6-3"
  ],
  "audio": [
   "DfuFeC1ONBZ.mp3",
   "DgL9ohMytN0.mp3",
   "Dcghmd1q0mG.mp3",
-  "DfvMl0Ji-6z.mp3"
+  "DfvMl0Ji-6z.mp3",
+  "DgMxn_IORuA.mp3",
+  "DfIaDyisYiv.mp3"
  ],
- "day": 2,
+ "day": 3,
  "ptr": {
   "seal": 1,
-  "bearing": 1
+  "bearing": 1,
+  "shock": 1
  },
- "last_loc": "highway",
+ "last_loc": "disco",
  "log": []
 }
