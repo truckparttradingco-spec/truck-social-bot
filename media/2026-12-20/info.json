@@ -1,19 +1,19 @@
 {
  "date": "2026-12-20",
- "loc": "disco",
- "pal": 0,
- "mascot": "robot",
- "variant": 7,
- "group": "shock",
- "reel_code": "110500",
- "story_code": "121975",
+ "loc": "yalda",
+ "pal": 1,
+ "mascot": "truck",
+ "variant": 0,
+ "group": "suspension",
+ "reel_code": "116050B",
+ "story_code": "116051C",
  "tag": [
-  "THE ROAD IS BRUTAL",
-  "BUILT TO LAST",
-  "KEEPS YOU MOVING"
+  "NO SECOND CHANCES",
+  "ONE HERO",
+  "DEFIES THE ODDS"
  ],
- "music_reel": "DgMxn_IORuA.mp3",
- "music_story": "DfIaDyisYiv.mp3",
- "reel_file": "2026-12-20_110500_reel.mp4",
- "story_file": "2026-12-20_121975_story.mp4"
+ "music_reel": "DbBX90otool.mp3",
+ "music_story": "DfhZE_II54e.mp3",
+ "reel_file": "2026-12-20_116050B_reel.mp4",
+ "story_file": "2026-12-20_116051C_story.mp4"
 }
