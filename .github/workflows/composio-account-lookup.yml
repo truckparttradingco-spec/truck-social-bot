@@ -1,0 +1,54 @@
+name: temporary-composio-account-lookup
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/composio-account-lookup.yml"
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Instagram connected account IDs
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys, requests
+          key = os.environ.get("COMPOSIO_API_KEY", "")
+          if not key:
+              print("RESULT: COMPOSIO_API_KEY secret is missing")
+              sys.exit(1)
+          url = "https://backend.composio.dev/api/v3.1/connected_accounts"
+          try:
+              r = requests.get(url, headers={"x-api-key": key}, params={"toolkit_slugs": "instagram", "limit": 100}, timeout=30)
+          except Exception as e:
+              print("RESULT: request failed:", type(e).__name__)
+              sys.exit(1)
+          if r.status_code != 200:
+              print("RESULT: Composio API returned HTTP", r.status_code)
+              sys.exit(1)
+          try:
+              payload = r.json()
+          except Exception:
+              print("RESULT: Composio returned non-JSON response")
+              sys.exit(1)
+          items = payload.get("items", [])
+          rows = []
+          for item in items:
+              toolkit = item.get("toolkit") or {}
+              if str(toolkit.get("slug", "")).lower() == "instagram":
+                  rows.append({
+                      "id": item.get("id"),
+                      "alias": item.get("alias"),
+                      "status": item.get("status"),
+                      "user_id": item.get("user_id")
+                  })
+          print("INSTAGRAM_CONNECTED_ACCOUNTS:")
+          for row in rows:
+              print(row)
+          if not rows:
+              print("RESULT: no Instagram connected accounts found for this API key/project")
+              sys.exit(2)
+          PY
