@@ -16,7 +16,8 @@
   "newyear|0|robot|4",
   "cyber|0|gear|0",
   "highway|0|mechanic|0",
-  "newyear|0|gear|1"
+  "newyear|0|gear|1",
+  "trailer|1|mechanic|2"
  ],
  "tags": [
   "8-9-5",
@@ -35,7 +36,8 @@
   "3-7-1",
   "4-3-2",
   "6-8-5",
-  "9-9-3"
+  "9-9-3",
+  "9-2-1"
  ],
  "audio": [
   "DfuFeC1ONBZ.mp3",
@@ -71,17 +73,19 @@
   "Df-Xa8sxahi.mp3",
   "DgLEUJ5R-GR.mp3",
   "DfA2mZRozLr.mp3",
-  "DgFNGV4Ngqw.mp3"
+  "DgFNGV4Ngqw.mp3",
+  "DgM1WkgIPOb.mp3",
+  "DgJcQApCzO_.mp3"
  ],
- "day": 17,
+ "day": 18,
  "ptr": {
   "seal": 3,
   "bearing": 3,
   "shock": 3,
   "suspension": 3,
   "kaan": 3,
-  "afre": 2
+  "afre": 3
  },
- "last_loc": "newyear",
+ "last_loc": "trailer",
  "log": []
 }
