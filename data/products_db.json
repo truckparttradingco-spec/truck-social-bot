@@ -6856,12 +6856,12 @@
 "country": "TURKEY",
 "function": "وظیفه قفل کردن پک کامل را دارد",
 "models": "SAF DORSE",
-"name_fa": "پیچ تمام رزوه کالیپر",
+"name_fa": "خار ستاره ای مکانیزم SAF",
 "pack_qty": "1",
 "qty": "1 PCS",
 "related_parts": "بر روی مکانیزم مشکی با کد فنی 60139 نصب می شود",
 "unit": "PCS",
-"vehicles": "DORSE"
+"vehicles": "SAF,DORSE"
 },
 "holland/60124": {
 "brand": "EGD FREN",
