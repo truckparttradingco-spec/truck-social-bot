@@ -409,7 +409,7 @@ def load_state(path):
         return json.loads(p.read_text())
     return dict(used=[], tags=[], audio=[], day=0, ptr={}, last_loc='', log=[])
 
-def pick_loc(d, st):
+def pick_loc(d, st, salt=0):
     cur = (d.month, d.day)
     elig = list(LOCS)
     for n, (a, b) in ((k, v) for k, v in T.EVENTS.items() if k in ('yalda', 'newyear')):
@@ -417,7 +417,7 @@ def pick_loc(d, st):
         if inwin:
             elig += [n, n]
     forced = T.FORCED_DAYS.get(cur)
-    rng = random.Random(d.toordinal() * 7919 + len(st['used']) * 31 + 7)
+    rng = random.Random(d.toordinal() * 7919 + len(st['used']) * 31 + 7 + salt)
     for _ in range(2):
         cands = []
         for n in [forced] if forced else elig:
@@ -434,8 +434,8 @@ def pick_loc(d, st):
         st['used'] = []
     raise RuntimeError('no candidates')
 
-def pick_tag(d, st):
-    rng = random.Random(d.toordinal() * 104729 + len(st['tags']))
+def pick_tag(d, st, salt=0):
+    rng = random.Random(d.toordinal() * 104729 + len(st['tags']) + salt)
     for _ in range(500):
         a, b, c = (rng.randrange(len(TAG_A)), rng.randrange(len(TAG_B)), rng.randrange(len(TAG_C)))
         key = f'{a}-{b}-{c}'
@@ -443,7 +443,7 @@ def pick_tag(d, st):
             st['tags'].append(key)
             return [TAG_A[a], TAG_B[b], TAG_C[c]]
     st['tags'] = []
-    return pick_tag(d, st)
+    return pick_tag(d, st, salt)
 
 def pick_audio(d, st, salt=0):
     files = sorted((ROOT / 'mp3').glob('*.mp3'))
@@ -460,14 +460,36 @@ def pools_for(prods):
     pri = [by[c] for c in R.PRIORITY_SEALS if c in by]
     return {'seal': pri + [p for p in prods if p.category == 'seal' and p.code not in R.PRIORITY_SEALS], 'bearing': [p for p in prods if p.category == 'bearing'], 'shock': [p for p in prods if p.category == 'shock'], 'suspension': [p for p in prods if p.category == 'suspension'], 'kaan': [p for p in prods if p.category == 'kaan'], 'afre': [p for p in prods if p.category == 'disc']}
 
-def choose_day(cfg, prods, pools, d, st):
-    name, pal, mascot, var, key = pick_loc(d, st)
-    g = R.GROUP_ROTATION[st['day'] % len(R.GROUP_ROTATION)]
+def account_pools(cfg, prods, account):
+    import zlib
+    sc = json.loads((ROOT / 'schedule.json').read_text(encoding='utf-8'))
+    acc = next((x for x in sc['accounts'] if x['name'] == account), None)
+    if acc is None:
+        raise SystemExit('unknown account ' + account)
+    salt = zlib.crc32(account.encode()) % 997
+    rule = acc.get('products', 'all')
+    if rule == 'all':
+        return (pools_for(prods), None, salt)
+    slugs = set(rule.get('slugs', []))
+    pools = {}
+    for p in prods:
+        brand = (R.data.record(p.category, p.code).get('brand') or '').upper()
+        if R.resolve_slug(cfg, p.category, brand) in slugs:
+            pools.setdefault(p.category, []).append(p)
+    pools = {k: sorted(v, key=lambda x: x.code) for k, v in pools.items() if v}
+    if not pools:
+        raise SystemExit('no products for ' + account)
+    return (pools, sorted(pools), salt)
+
+def choose_day(cfg, prods, pools, d, st, groups=None, salt=0):
+    name, pal, mascot, var, key = pick_loc(d, st, salt)
+    groups = groups or [x for x in R.GROUP_ROTATION if pools.get(x)]
+    g = groups[st['day'] % len(groups)]
     pool = pools[g]
-    idx = st['ptr'].get(g, 0)
+    idx = st['ptr'].get(g, salt % len(pools[g]))
     prod, sprod = (pool[idx % len(pool)], pool[(idx + 3) % len(pool)])
-    tag = pick_tag(d, st)
-    music_r, music_s = (pick_audio(d, st), pick_audio(d, st, 77))
+    tag = pick_tag(d, st, salt)
+    music_r, music_s = (pick_audio(d, st, salt), pick_audio(d, st, salt + 77))
     st['used'].append(key)
     st['last_loc'] = name
     st['day'] += 1
@@ -504,23 +526,29 @@ def main():
     ap.add_argument('--plan-only', type=int, default=0)
     ap.add_argument('--only', choices=['reel', 'story'], default='')
     ap.add_argument('--sheet', action='store_true')
+    ap.add_argument('--account', default='')
     a = ap.parse_args()
     cfg = load_config()
     prods = R.scan_products()
     pools = pools_for(prods)
+    groups, salt = (None, 0)
+    if a.account:
+        pools, groups, salt = account_pools(cfg, prods, a.account)
+        if a.state == str(STATE_DEFAULT):
+            a.state = str(ROOT / 'state' / (a.account + '.json'))
     st = load_state(a.state)
     start = date.fromisoformat(a.date)
     if a.plan_only:
         plan = []
         for i in range(a.plan_only):
-            info, *_ = choose_day(cfg, prods, pools, start + timedelta(days=i), st)
+            info, *_ = choose_day(cfg, prods, pools, start + timedelta(days=i), st, groups, salt)
             plan.append(info)
         Path(a.out).mkdir(parents=True, exist_ok=True)
         (Path(a.out) / 'year_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f'planned {len(plan)} days; {len(set(((p["loc"], p["pal"], p["mascot"], p["variant"]) for p in plan)))} distinct look combos; {len(set((p["reel_code"] for p in plan)))} distinct reel products')
         return
     d = start
-    info, prod, sprod, tag, mr, ms = choose_day(cfg, prods, pools, d, st)
+    info, prod, sprod, tag, mr, ms = choose_day(cfg, prods, pools, d, st, groups, salt)
     folder = Path(a.out) / d.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     theme_r = T.Theme(info['loc'], info['pal'], d.toordinal() * 13 + info['pal'], dict(code=prod.code), d.month)
@@ -550,6 +578,7 @@ def main():
     if a.only != 'story' or not (folder / 'info.json').exists():
         (folder / 'info.json').write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding='utf-8')
     if a.save_state:
+        Path(a.save_state).parent.mkdir(parents=True, exist_ok=True)
         Path(a.save_state).write_text(json.dumps(st, ensure_ascii=False, indent=1))
 if __name__ == '__main__':
     main()
